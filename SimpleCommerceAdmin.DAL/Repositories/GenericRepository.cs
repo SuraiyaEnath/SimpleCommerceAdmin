@@ -1,0 +1,65 @@
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace SimpleCommerceAdmin.DAL.Repositories
+{
+    public class GenericRepository<T>(SimpleCommerceDbContext dbContext) : IGenericRepository<T> where T : class
+    {
+        protected readonly SimpleCommerceDbContext DbContext = dbContext;
+        protected readonly DbSet<T> DbSet = dbContext.Set<T>();
+
+        public async Task<T?> GetByIdAsync(Guid id)
+        {
+            return await DbSet.FindAsync(id);
+        }
+
+        public async Task<IReadOnlyList<T>> GetAllAsync()
+        {
+            return await DbSet.ToListAsync();
+        }
+
+        public async Task<IReadOnlyList<T>> FindAsync(System.Linq.Expressions.Expression<Func<T, bool>> predicate)
+        {
+            return await DbSet.Where(predicate).ToListAsync();
+        }
+
+        public async Task AddAsync(T entity)
+        {
+            await DbSet.AddAsync(entity);
+        }
+
+        public void Update(T entity)
+        {
+            DbSet.Update(entity);
+        }
+
+        public void Remove(T entity)
+        {
+            DbSet.Remove(entity);
+        }
+
+        public IEnumerable<T> GetAll()
+        {
+            throw new NotImplementedException();
+        }
+
+        public T GetById(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Insert(T entity)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Delete(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Save()
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
